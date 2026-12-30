@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-red-hat-mono), "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Palette Tokens (Stitch MONETRA) */
+  --color-light-primary: #001428;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #0f2942;
+  --color-light-on-primary-container: #d1e4ff;
+  --color-light-secondary: #565f6b;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #e9f1ff;
+  --color-light-on-secondary-container: #19324b;
+  --color-light-background: #faf9fb;
+  --color-light-on-background: #1b1c1e;
+  --color-light-surface: #faf9fb;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f5f3f5;
+  --color-light-surface-container: #efedf0;
+  --color-light-surface-container-high: #e9e8ea;
+  --color-light-on-surface: #1b1c1e;
+  --color-light-on-surface-variant: #43474d;
+  --color-light-outline: #74777e;
+  --color-light-outline-variant: #e0e2ea;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-income: #047857;
+  --color-light-on-income: #ffffff;
+  --color-light-income-container: #d1fae5;
+  --color-light-on-income-container: #065f46;
+  --color-light-expense: #be123c;
+  --color-light-on-expense: #ffffff;
+  --color-light-expense-container: #ffe4e6;
+  --color-light-on-expense-container: #9f1239;
+  --color-light-transfer: #1d4ed8;
+  --color-light-on-transfer: #ffffff;
+  --color-light-transfer-container: #dbeafe;
+  --color-light-on-transfer-container: #1e40af;
+  --color-light-savings: #6d28d9;
+  --color-light-on-savings: #ffffff;
+  --color-light-savings-container: #ede9fe;
+  --color-light-on-savings-container: #5b21b6;
+  --color-light-emergency: #b45309;
+  --color-light-on-emergency: #ffffff;
+  --color-light-emergency-container: #fef3c7;
+  --color-light-on-emergency-container: #92400e;
+
+  /* Dark Palette Tokens (Stitch MONETRA) */
+  --color-dark-primary: #b0c9e8;
+  --color-dark-on-primary: #001428;
+  --color-dark-primary-container: #0f2942;
+  --color-dark-on-primary-container: #d1e4ff;
+  --color-dark-secondary: #bec7d5;
+  --color-dark-on-secondary: #19324b;
+  --color-dark-secondary-container: #29313c;
+  --color-dark-on-secondary-container: #dbe3f1;
+  --color-dark-background: #121315;
+  --color-dark-on-background: #e3e2e4;
+  --color-dark-surface: #121315;
+  --color-dark-surface-container-lowest: #0d0e10;
+  --color-dark-surface-container-low: #1b1c1e;
+  --color-dark-surface-container: #1f2022;
+  --color-dark-surface-container-high: #292a2c;
+  --color-dark-on-surface: #e3e2e4;
+  --color-dark-on-surface-variant: #c3c6ce;
+  --color-dark-outline: #8d9198;
+  --color-dark-outline-variant: #2f3032;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-income: #34d399;
+  --color-dark-on-income: #022c22;
+  --color-dark-income-container: #064e3b;
+  --color-dark-on-income-container: #a7f3d0;
+  --color-dark-expense: #fb7185;
+  --color-dark-on-expense: #4c0519;
+  --color-dark-expense-container: #881337;
+  --color-dark-on-expense-container: #fecdd3;
+  --color-dark-transfer: #60a5fa;
+  --color-dark-on-transfer: #172554;
+  --color-dark-transfer-container: #1e3a8a;
+  --color-dark-on-transfer-container: #bfdbfe;
+  --color-dark-savings: #a78bfa;
+  --color-dark-on-savings: #2e1065;
+  --color-dark-savings-container: #4c1d95;
+  --color-dark-on-savings-container: #ddd6fe;
+  --color-dark-emergency: #fbbf24;
+  --color-dark-on-emergency: #451a03;
+  --color-dark-emergency-container: #78350f;
+  --color-dark-on-emergency-container: #fde68a;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-light-background);
+    color: var(--color-light-on-background);
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: var(--color-dark-background);
+    color: var(--color-dark-on-background);
+  }
+
+  /* Ensure consistent focus visibility */
+  :focus-visible {
+    outline: 2px solid var(--color-light-primary);
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: var(--color-dark-primary);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

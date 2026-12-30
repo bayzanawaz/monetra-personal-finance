@@ -1,0 +1,6 @@
+{
+  "name": "MONETRA",
+  "description": "Aplikasi pencatatan keuangan pribadi untuk mengelola dompet, arus kas, tabungan, dana darurat, dan goals pembelian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
